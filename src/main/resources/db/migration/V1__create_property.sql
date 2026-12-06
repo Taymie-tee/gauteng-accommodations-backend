@@ -1,0 +1,7 @@
+CREATE TABLE property (
+    id VARCHAR(64) PRIMARY KEY,
+    name VARCHAR(120) NOT NULL,
+    area VARCHAR(80) NOT NULL,
+    city VARCHAR(80) NOT NULL,
+    active BOOLEAN NOT NULL DEFAULT FALSE
+);
