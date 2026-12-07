@@ -1,8 +1,8 @@
 CREATE TABLE application (
-    id UUID PRIMARY KEY,
+    id CHAR(36) PRIMARY KEY,
     reference_number VARCHAR(20) NOT NULL UNIQUE,
     status VARCHAR(20) NOT NULL,
-    property_id VARCHAR(64) NOT NULL REFERENCES property (id),
+    property_id VARCHAR(64) NOT NULL,
     room_type VARCHAR(20) NOT NULL,
     move_in_date DATE NOT NULL,
     full_name VARCHAR(120) NOT NULL,
@@ -20,8 +20,9 @@ CREATE TABLE application (
     emergency_contact_mobile VARCHAR(25) NOT NULL,
     emergency_contact_relationship VARCHAR(60) NOT NULL,
     privacy_notice_version VARCHAR(40) NOT NULL,
-    consent_given_at TIMESTAMP WITH TIME ZONE NOT NULL,
-    created_at TIMESTAMP WITH TIME ZONE NOT NULL
+    consent_given_at DATETIME(6) NOT NULL,
+    created_at DATETIME(6) NOT NULL,
+    CONSTRAINT fk_application_property FOREIGN KEY (property_id) REFERENCES property (id)
 );
 
 CREATE INDEX idx_application_property ON application (property_id);

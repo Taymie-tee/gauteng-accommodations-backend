@@ -18,7 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.WebApplicationContext;
 
 /**
- * Runs against H2 in PostgreSQL mode with the real Flyway migrations.
+ * Runs against H2 in MySQL mode with the real Flyway migrations.
  * Each test is transactional, so its data is rolled back afterwards.
  */
 @SpringBootTest
