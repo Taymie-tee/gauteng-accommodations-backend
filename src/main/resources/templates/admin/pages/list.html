@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Legal pages</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+</head>
+<body>
+<div th:replace="~{admin/fragments :: topbar}"></div>
+<main class="content">
+  <div th:replace="~{admin/fragments :: flash}"></div>
+  <h1>Legal pages</h1>
+  <table>
+    <thead>
+    <tr><th>Slug</th><th>Title</th><th>Updated</th><th></th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="page : ${pages}">
+      <td th:text="${page.slug}">privacy</td>
+      <td th:text="${page.title}">Title</td>
+      <td th:text="${#temporals.format(page.updatedAt, 'yyyy-MM-dd HH:mm')}">date</td>
+      <td><a th:href="@{/admin/pages/{slug}/edit(slug=${page.slug})}">Edit</a></td>
+    </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

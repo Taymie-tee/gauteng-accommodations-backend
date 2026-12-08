@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Applications</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+</head>
+<body>
+<div th:replace="~{admin/fragments :: topbar}"></div>
+<main class="content">
+  <div th:replace="~{admin/fragments :: flash}"></div>
+  <h1>Applications</h1>
+  <table>
+    <thead>
+    <tr>
+      <th>Reference</th>
+      <th>Property</th>
+      <th>Status</th>
+      <th>Submitted</th>
+      <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="application : ${applications}">
+      <td th:text="${application.referenceNumber}">GA-XXXX</td>
+      <td th:text="${application.property.name}">Property</td>
+      <td th:text="${application.status}">RECEIVED</td>
+      <td th:text="${#temporals.format(application.createdAt, 'yyyy-MM-dd HH:mm')}">date</td>
+      <td><a th:href="@{/admin/applications/{id}(id=${application.id})}">View</a></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(applications)}">
+      <td colspan="5">No applications yet.</td>
+    </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Admin login</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+</head>
+<body class="login-page">
+<main class="login-card">
+  <h1>Gauteng Admin</h1>
+  <p>Sign in to manage listings and legal pages.</p>
+  <div class="flash err" th:if="${param.error}">Invalid username or password.</div>
+  <div class="flash ok" th:if="${param.logout}">You have been logged out.</div>
+  <form th:action="@{/admin/login}" method="post">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+    <label>Username
+      <input type="text" name="username" autocomplete="username" required autofocus/>
+    </label>
+    <label>Password
+      <input type="password" name="password" autocomplete="current-password" required/>
+    </label>
+    <button type="submit">Sign in</button>
+  </form>
+</main>
+</body>
+</html>

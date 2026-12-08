@@ -184,6 +184,7 @@ class ApplicationApiTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1))
                 .andExpect(jsonPath("$[0].id").value("hatfield-001"))
-                .andExpect(jsonPath("$[0].rent").doesNotExist());
+                .andExpect(jsonPath("$[0].description").exists())
+                .andExpect(jsonPath("$[0].rentSingle").value(2500));
     }
 }

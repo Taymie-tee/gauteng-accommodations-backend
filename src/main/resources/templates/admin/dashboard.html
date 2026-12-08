@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Dashboard</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+</head>
+<body>
+<div th:replace="~{admin/fragments :: topbar}"></div>
+<main class="content">
+  <div th:replace="~{admin/fragments :: flash}"></div>
+  <h1>Dashboard</h1>
+  <div class="stats">
+    <a class="stat" th:href="@{/admin/properties}">
+      <strong th:text="${propertyCount}">0</strong>
+      <span>Properties</span>
+      <small th:text="${activePropertyCount} + ' active'">0 active</small>
+    </a>
+    <a class="stat" th:href="@{/admin/pages}">
+      <strong th:text="${pageCount}">0</strong>
+      <span>Legal pages</span>
+    </a>
+    <a class="stat" th:href="@{/admin/applications}">
+      <strong th:text="${applicationCount}">0</strong>
+      <span>Applications</span>
+    </a>
+  </div>
+</main>
+</body>
+</html>

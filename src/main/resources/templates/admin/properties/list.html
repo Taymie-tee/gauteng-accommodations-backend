@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Properties</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+</head>
+<body>
+<div th:replace="~{admin/fragments :: topbar}"></div>
+<main class="content">
+  <div th:replace="~{admin/fragments :: flash}"></div>
+  <div class="page-head">
+    <h1>Properties</h1>
+    <a class="button" th:href="@{/admin/properties/new}">Add property</a>
+  </div>
+  <table>
+    <thead>
+    <tr>
+      <th>Name</th>
+      <th>City</th>
+      <th>Area</th>
+      <th>Status</th>
+      <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="property : ${properties}">
+      <td th:text="${property.name}">Name</td>
+      <td th:text="${property.city}">City</td>
+      <td th:text="${property.area}">Area</td>
+      <td>
+        <span class="badge" th:classappend="${property.active} ? ' on' : ' off'"
+              th:text="${property.active} ? 'Active' : 'Inactive'">Inactive</span>
+      </td>
+      <td class="actions">
+        <a th:href="@{/admin/properties/{id}/edit(id=${property.id})}">Edit</a>
+        <form th:action="@{/admin/properties/{id}/toggle-active(id=${property.id})}" method="post">
+          <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+          <button type="submit" th:text="${property.active} ? 'Deactivate' : 'Activate'">Activate</button>
+        </form>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

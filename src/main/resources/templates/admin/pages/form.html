@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title th:text="'Edit ' + ${form.slug}">Edit page</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+</head>
+<body>
+<div th:replace="~{admin/fragments :: topbar}"></div>
+<main class="content">
+  <div th:replace="~{admin/fragments :: flash}"></div>
+  <div class="page-head">
+    <h1 th:text="'Edit ' + ${form.slug}">Edit page</h1>
+    <a th:href="@{/admin/pages}">Back to list</a>
+  </div>
+  <p class="help">Body is JSON: an array of sections with <code>title</code> and <code>paragraphs</code>.</p>
+  <form th:object="${form}" th:action="@{/admin/pages/{slug}(slug=*{slug})}" method="post" class="stack">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+    <input type="hidden" th:field="*{slug}"/>
+    <label>Title
+      <input th:field="*{title}" required/>
+      <span class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+    </label>
+    <label>Summary
+      <textarea th:field="*{summary}" rows="3" required></textarea>
+      <span class="field-error" th:if="${#fields.hasErrors('summary')}" th:errors="*{summary}"></span>
+    </label>
+    <label>Body (JSON)
+      <textarea th:field="*{body}" rows="18" required class="code"></textarea>
+      <span class="field-error" th:if="${#fields.hasErrors('body')}" th:errors="*{body}"></span>
+    </label>
+    <p class="help" th:if="${page.updatedBy != null}"
+       th:text="'Last updated by ' + ${page.updatedBy} + ' at ' + ${#temporals.format(page.updatedAt, 'yyyy-MM-dd HH:mm')}"></p>
+    <button type="submit">Save page</button>
+  </form>
+</main>
+</body>
+</html>

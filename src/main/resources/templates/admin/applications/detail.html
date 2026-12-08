@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title th:text="'Application ' + ${application.referenceNumber}">Application</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+</head>
+<body>
+<div th:replace="~{admin/fragments :: topbar}"></div>
+<main class="content">
+  <div class="page-head">
+    <h1 th:text="${application.referenceNumber}">GA-XXXX</h1>
+    <a th:href="@{/admin/applications}">Back to inbox</a>
+  </div>
+  <dl class="detail-grid">
+    <div><dt>Status</dt><dd th:text="${application.status}">RECEIVED</dd></div>
+    <div><dt>Submitted</dt><dd th:text="${#temporals.format(application.createdAt, 'yyyy-MM-dd HH:mm')}">date</dd></div>
+    <div><dt>Property</dt><dd th:text="${application.property.name}">Property</dd></div>
+    <div><dt>Room type</dt><dd th:text="${application.roomType}">SINGLE</dd></div>
+    <div><dt>Move-in date</dt><dd th:text="${application.moveInDate}">2030-01-01</dd></div>
+    <div><dt>Full name</dt><dd th:text="${application.fullName}">Name</dd></div>
+    <div><dt>Mobile</dt><dd th:text="${application.mobileNumber}">phone</dd></div>
+    <div><dt>Email</dt><dd th:text="${application.email}">email</dd></div>
+    <div><dt>Citizen</dt><dd th:text="${application.southAfricanCitizen} ? 'Yes' : 'No'">Yes</dd></div>
+    <div th:if="${application.nationality}"><dt>Nationality</dt><dd th:text="${application.nationality}"></dd></div>
+    <div><dt>Status</dt><dd th:text="${application.studyStatus}">STUDENT</dd></div>
+    <div th:if="${application.institutionName}"><dt>Institution</dt><dd th:text="${application.institutionName}"></dd></div>
+    <div><dt>Funding</dt><dd th:text="${application.fundingSource}">NSFAS</dd></div>
+    <div th:if="${application.fundingDescription}"><dt>Funding notes</dt><dd th:text="${application.fundingDescription}"></dd></div>
+    <div><dt>Furniture</dt><dd th:text="${application.furniturePreference}">NONE</dd></div>
+    <div><dt>Emergency contact</dt>
+      <dd th:text="${application.emergencyContactName} + ' (' + ${application.emergencyContactRelationship} + ') ' + ${application.emergencyContactMobile}"></dd>
+    </div>
+  </dl>
+</main>
+</body>
+</html>

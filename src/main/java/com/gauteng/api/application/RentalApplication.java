@@ -127,11 +127,83 @@ public class RentalApplication {
         this.createdAt = now;
     }
 
+    public UUID getId() {
+        return id;
+    }
+
     public String getReferenceNumber() {
         return referenceNumber;
     }
 
     public ApplicationStatus getStatus() {
         return status;
+    }
+
+    public Property getProperty() {
+        return property;
+    }
+
+    public RoomType getRoomType() {
+        return roomType;
+    }
+
+    public LocalDate getMoveInDate() {
+        return moveInDate;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public String getMobileNumber() {
+        return mobileNumber;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public boolean isSouthAfricanCitizen() {
+        return southAfricanCitizen;
+    }
+
+    public String getNationality() {
+        return nationality;
+    }
+
+    public StudyStatus getStudyStatus() {
+        return studyStatus;
+    }
+
+    public String getInstitutionName() {
+        return institutionName;
+    }
+
+    public FundingSource getFundingSource() {
+        return fundingSource;
+    }
+
+    public String getFundingDescription() {
+        return fundingDescription;
+    }
+
+    public FurniturePreference getFurniturePreference() {
+        return furniturePreference;
+    }
+
+    public String getEmergencyContactName() {
+        return emergencyContactName;
+    }
+
+    public String getEmergencyContactMobile() {
+        return emergencyContactMobile;
+    }
+
+    public String getEmergencyContactRelationship() {
+        return emergencyContactRelationship;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
     }
 }

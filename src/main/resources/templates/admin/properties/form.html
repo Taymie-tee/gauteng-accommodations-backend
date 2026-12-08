@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title th:text="${creating} ? 'New property' : 'Edit property'">Property</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+</head>
+<body>
+<div th:replace="~{admin/fragments :: topbar}"></div>
+<main class="content">
+  <div th:replace="~{admin/fragments :: flash}"></div>
+  <div class="page-head">
+    <h1 th:text="${creating} ? 'New property' : 'Edit property'">Edit property</h1>
+    <a th:href="@{/admin/properties}">Back to list</a>
+  </div>
+
+  <form th:object="${form}"
+        th:action="${creating} ? @{/admin/properties} : @{/admin/properties/{id}(id=*{id})}"
+        method="post" class="stack">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+    <label>Id
+      <input th:field="*{id}" th:readonly="${!creating}" required/>
+      <span class="field-error" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></span>
+    </label>
+    <label>Name
+      <input th:field="*{name}" required/>
+      <span class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+    </label>
+    <div class="grid-2">
+      <label>City <input th:field="*{city}" required/></label>
+      <label>Area <input th:field="*{area}" required/></label>
+    </div>
+    <div class="grid-2">
+      <label>Neighborhood <input th:field="*{neighborhood}"/></label>
+      <label>Address <input th:field="*{address}"/></label>
+    </div>
+    <label>Description
+      <textarea th:field="*{description}" rows="4"></textarea>
+    </label>
+    <div class="grid-2">
+      <label>Funding type <input th:field="*{fundingType}" placeholder="NSFAS / Self Funded"/></label>
+      <label>Room type <input th:field="*{roomType}"/></label>
+    </div>
+    <div class="grid-3">
+      <label>Room count <input type="number" th:field="*{roomCount}" min="0"/></label>
+      <label>Rent single (R) <input type="number" th:field="*{rentSingle}" min="0"/></label>
+      <label>Rent shared (R) <input type="number" th:field="*{rentShared}" min="0"/></label>
+    </div>
+    <div class="grid-2">
+      <label>Furniture <input th:field="*{furniture}"/></label>
+      <label>Lease info <input th:field="*{leaseInfo}"/></label>
+    </div>
+    <label>Amenities (comma-separated)
+      <input th:field="*{amenities}" placeholder="WiFi, Furnished, Parking"/>
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" th:field="*{active}"/> Active / published
+    </label>
+    <button type="submit">Save property</button>
+  </form>
+
+  <section th:if="${!creating}" class="gallery-admin">
+    <h2>Gallery</h2>
+    <form th:action="@{/admin/properties/{id}/images(id=${property.id})}" method="post" enctype="multipart/form-data" class="upload-row">
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+      <input type="file" name="file" accept="image/jpeg,image/png,image/webp" required/>
+      <button type="submit">Upload image</button>
+    </form>
+    <div class="gallery-grid" th:if="${!property.images.isEmpty()}">
+      <figure th:each="image, stat : ${property.images}">
+        <img th:src="@{${uploads.publicUrl(image.storagePath)}}" alt="Property photo"/>
+        <figcaption>
+          <form th:action="@{/admin/properties/{id}/images/{imageId}/move(id=${property.id},imageId=${image.id})}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <input type="hidden" name="direction" value="-1"/>
+            <button type="submit" th:disabled="${stat.first}">Up</button>
+          </form>
+          <form th:action="@{/admin/properties/{id}/images/{imageId}/move(id=${property.id},imageId=${image.id})}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <input type="hidden" name="direction" value="1"/>
+            <button type="submit" th:disabled="${stat.last}">Down</button>
+          </form>
+          <form th:action="@{/admin/properties/{id}/images/{imageId}/delete(id=${property.id},imageId=${image.id})}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <button type="submit" class="danger">Delete</button>
+          </form>
+        </figcaption>
+      </figure>
+    </div>
+    <p th:if="${property.images.isEmpty()}">No images uploaded yet.</p>
+  </section>
+</main>
+</body>
+</html>
